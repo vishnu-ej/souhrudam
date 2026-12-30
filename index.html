@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Core Stylesheet with CSS Variables, Design Tokens & Tailwind v4 theme -->
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
 
@@ -54,12 +54,13 @@
       <nav>
         <ul class="nav-links">
           <li><a href="#collection" id="nav-books" class="nav-link active">പുസ്തകങ്ങൾ</a></li>
-          <li><a href="#endorsements" id="nav-reviews" class="nav-link">അഭിപ്രായങ്ങൾ</a></li>
+          <li><a href="reviews.html" id="nav-videos" class="nav-link">വീഡിയോകളും നിരൂപണങ്ങളും</a></li>
           <li><a href="#how-it-works" id="nav-how" class="nav-link">ഓർഡർ ചെയ്യുന്ന വിധം</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
+        <a href="reviews.html" class="btn-outline mobile-reviews-btn" id="nav-videos-mobile">Reviews</a>
         <!-- Language Toggle Bar: Default Malayalam with English toggle -->
         <div class="lang-toggle-wrap" aria-label="Language Selector">
           <button class="lang-btn active" data-lang="ml" title="മലയാളം">മലയാളം</button>
@@ -652,6 +653,6 @@
   <script src="assets/js/qrcode.min.js"></script>
 
   <!-- Main JavaScript File -->
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
