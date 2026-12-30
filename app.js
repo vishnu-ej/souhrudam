@@ -3,7 +3,7 @@
  * Author: Vimal Babu P. (വിമൽ ബാബു പി.)
  * 
  * Billing Flow:
- *  1. Scan QR and pay amount (₹280 if 1 book, ₹560 if both/2 books)
+ *  1. Scan QR and pay amount (₹270 if 1 book, ₹500 if both/2 books)
  *  2. Get details (Name, Ph No, Billing Address, Payment ID / UTR)
  *  3. Once user clicks Send -> Opens WhatsApp with prefilled order draft to the author
  * 
@@ -11,8 +11,10 @@
  */
 
 // 1. Author Configuration
-const AUTHOR_WHATSAPP = "919876543210"; // Author WhatsApp number (replace with Vimal's WhatsApp)
+const AUTHOR_WHATSAPP = "917012850573"; // Author WhatsApp number (+91 701-285-0573)
 const UPI_ID = "vimalbabup@okaxis";     // Author GPay UPI ID
+const SINGLE_BOOK_PRICE = 270;
+const COMBO_PAIR_PRICE = 500;
 let currentLang = "ml";                  // Default language: Malayalam
 
 // 2. Books Catalog
@@ -22,7 +24,7 @@ const booksData = [
     titleMalayalam: "സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്",
     titleEnglish: "Central Libraryile Suhruth",
     author: "വിമൽ ബാബു പി. (Vimal Babu P.)",
-    price: 280,
+    price: 270,
     originalPrice: 350,
     badgeMl: "സോഷ്യൽ മീഡിയ ഏറ്റെടുത്ത പുസ്തകം",
     badgeEn: "Social Media Hit Novel",
@@ -46,7 +48,7 @@ const booksData = [
     titleMalayalam: "അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ",
     titleEnglish: "Ashtadalathile Sauhridhangal",
     author: "വിമൽ ബാബു പി. (Vimal Babu P.)",
-    price: 280,
+    price: 270,
     originalPrice: 350,
     badgeMl: "മധുപാൽ പ്രശംസിച്ച കൃതി",
     badgeEn: "Recommended by Madhupal",
@@ -77,21 +79,21 @@ const i18n = {
     cartTitle: "Your Cart",
     heroBadge: "✨ ഔദ്യോഗിക സൈറ്റ് • വിമൽ ബാബു പി. (Official Site)",
     heroTitle: "ജീവിതത്തിന്റെ വിസ്മയങ്ങളും <span class='highlight'>ഹൃദയസ്പർശിയായ സൗഹൃദങ്ങളും</span>.",
-    heroSubtext: "വിമൽ ബാബു പി. രചിച്ച രണ്ട് ജനപ്രിയ നോവലുകൾ — 'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്', 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ'. ഓരോ പുസ്തകത്തിനും ₹280 മാത്രം. രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങുമ്പോൾ സൗജന്യ ഡെലിവറി (₹560).",
+    heroSubtext: "വിമൽ ബാബു പി. രചിച്ച രണ്ട് ജനപ്രിയ നോവലുകൾ — 'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്', 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ'. ഓരോ പുസ്തകത്തിനും ₹270 മാത്രം. രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങുമ്പോൾ ₹500 മാത്രം (Free Delivery).",
     btnViewBooks: "View Books",
-    btnOrderCombo: "Order Both Books (₹560 Combo)",
+    btnOrderCombo: "Order Both Books (₹500 Combo)",
     heroRating: "ബെന്യാമിൻ, മധുപാൽ എന്നിവരുടെ വിശിഷ്ട നിരൂപണം",
     stat1Label: "ഓരോ പുസ്തകത്തിനും",
     stat2Label: "യഥാർത്ഥ കോപ്പികൾ",
     stat3Label: "വായനക്കാരുടെ റേറ്റിംഗ്",
     stat4Label: "ഇൻസ്റ്റന്റ് ക്യൂആർ പേയ്മെന്റ്",
     comboTitle: "പ്രത്യേക കോംബോ ഓഫർ (Special Combo)",
-    comboHeading: "രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങാം — ₹560 (Free Shipping)",
+    comboHeading: "രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങാം — ₹500 (Free Shipping)",
     comboSub: "'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്' + 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ'. നിങ്ങളുടെ വീട്ടിലേക്ക് നേരിട്ടെത്തും.",
-    btnComboAdd: "Add Both Books (₹560)",
+    btnComboAdd: "Add Both Books (₹500)",
     catalogLabel: "THE BOOKS • പുസ്തകങ്ങൾ",
     catalogHeading: "വിമൽ ബാബു പി. യുടെ രചനകൾ",
-    catalogSub: "ഓരോ പുസ്തകത്തിനും ₹280 മാത്രം. രണ്ട് പുസ്തകങ്ങൾ വാങ്ങുമ്പോൾ സൗജന്യ ഡെലിവറി.",
+    catalogSub: "ഓരോ പുസ്തകത്തിനും ₹270 മാത്രം. രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങുമ്പോൾ ₹500.",
     btnAddToCart: "Add to Cart",
     cartSubtotal: "Subtotal",
     cartShipping: "Shipping",
@@ -139,21 +141,21 @@ const i18n = {
     cartTitle: "Your Cart",
     heroBadge: "✨ Official Bookstore • Vimal Babu P.",
     heroTitle: "Stories of wonder and <span class='highlight'>heartfelt human connections</span>.",
-    heroSubtext: "Two popular novels written by Vimal Babu P. — 'Central Libraryile Suhruth' & 'Ashtadalathile Sauhridhangal'. Just ₹280 per book. Free delivery when you order both books together (₹560).",
+    heroSubtext: "Two popular novels written by Vimal Babu P. — 'Central Libraryile Suhruth' & 'Ashtadalathile Sauhridhangal'. Just ₹270 per book. Get both books together for ₹500 (Free Delivery).",
     btnViewBooks: "View Books",
-    btnOrderCombo: "Order Both Books (₹560 Combo)",
+    btnOrderCombo: "Order Both Books (₹500 Combo)",
     heroRating: "Celebrated by prominent authors Benyamin & Madhupal",
     stat1Label: "Per Book Price",
     stat2Label: "Direct from Author",
     stat3Label: "Reader Rating",
     stat4Label: "Instant QR Payment",
     comboTitle: "Special Combo Offer",
-    comboHeading: "Get Both Books Together — ₹560 (Free Shipping)",
+    comboHeading: "Get Both Books Together — ₹500 (Free Shipping)",
     comboSub: "'Central Libraryile Suhruth' + 'Ashtadalathile Sauhridhangal'. Delivered directly to your home.",
-    btnComboAdd: "Add Both Books (₹560)",
+    btnComboAdd: "Add Both Books (₹500)",
     catalogLabel: "THE BOOKS",
     catalogHeading: "Novels by Vimal Babu P.",
-    catalogSub: "₹280 per book. Order any 2 books to enjoy Free Postal Delivery.",
+    catalogSub: "₹270 per book. Order both books together for ₹500 with Free Postal Delivery.",
     btnAddToCart: "Add to Cart",
     cartSubtotal: "Subtotal",
     cartShipping: "Shipping",
@@ -457,7 +459,7 @@ function updateCartUI() {
           Select a book to place an order.
         </p>
         <button onclick="addComboToCart()" class="btn-outline" style="margin-top: 16px;">
-          Add Both Books (₹560 Combo)
+          Add Both Books (₹500 Combo)
         </button>
       </div>
     `;
@@ -470,10 +472,7 @@ function updateCartUI() {
 
   if (proceedCheckoutBtnEl) proceedCheckoutBtnEl.disabled = false;
 
-  const subtotal = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
-  const isFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
-  const shipping = isFreeShipping ? 0 : STANDARD_SHIPPING;
-  const grandTotal = subtotal + shipping;
+  const { rawSubtotal, total: grandTotal, comboDiscount } = calculatePricing();
 
   cartItemsContainerEl.innerHTML = cart.map(item => `
     <div class="cart-item">
@@ -499,7 +498,7 @@ function updateCartUI() {
     </div>
   `).join("");
 
-  if (cartSubtotalEl) cartSubtotalEl.textContent = `₹${subtotal}`;
+  if (cartSubtotalEl) cartSubtotalEl.textContent = comboDiscount > 0 ? `₹${rawSubtotal} (Combo -₹${comboDiscount})` : `₹${rawSubtotal}`;
   if (cartShippingEl) {
     cartShippingEl.innerHTML = `<span style="color: var(--color-mint-text); font-weight: 600;">FREE</span>`;
   }
@@ -586,11 +585,18 @@ function closeCheckoutModal() {
   }
 }
 
+function calculatePricing() {
+  const totalCount = cart.reduce((sum, i) => sum + i.quantity, 0);
+  const rawSubtotal = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+  const pairs = Math.floor(totalCount / 2);
+  const singles = totalCount % 2;
+  const total = (pairs * COMBO_PAIR_PRICE) + (singles * SINGLE_BOOK_PRICE);
+  const comboDiscount = Math.max(0, rawSubtotal - total);
+  return { totalCount, rawSubtotal, total, comboDiscount };
+}
+
 function calculateCurrentTotal() {
-  const subtotal = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
-  const isFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
-  const shipping = isFreeShipping ? 0 : STANDARD_SHIPPING;
-  return subtotal + shipping;
+  return calculatePricing().total;
 }
 
 function showCheckoutStep(stepNumber) {
