@@ -15,7 +15,7 @@ const AUTHOR_WHATSAPP = "917012850573"; // Author WhatsApp number (+91 701-285-0
 const UPI_ID = "vimalbabup@okaxis";     // Author GPay UPI ID
 const SINGLE_BOOK_PRICE = 270;
 const COMBO_PAIR_PRICE = 500;
-let currentLang = "ml";                  // Default language: Malayalam
+let currentLang = localStorage.getItem("souhrudam_lang") || "en"; // Default language: English
 
 // 2. Books Catalog
 const booksData = [
@@ -35,7 +35,7 @@ const booksData = [
     descMl: "സെൻട്രൽ ലൈബ്രറിയുടെ നിശബ്ദതയിൽ വിരിഞ്ഞ അസാധാരണമായ സൗഹൃദത്തിന്റെയും ആഴമേറിയ മനുഷ്യബന്ധങ്ങളുടെയും ഹൃദയസ്പർശിയായ നോവൽ. സോഷ്യൽ മീഡിയയിൽ ഏറെ ചർച്ച ചെയ്യപ്പെട്ട കൃതി.",
     descEn: "A touching novel of profound human bonding born in the quiet corridors of the Central Library. Celebrated widely across social media.",
     endorsement: {
-      byMl: "ബെന്യാമിൻ (Benyamin)",
+      byMl: "ബെന്യാമിൻ",
       byEn: "Benyamin",
       roleMl: "പ്രശസ്ത സാഹിത്യകാരൻ (ആടുജീവിതം രചയിതാവ്)",
       roleEn: "Acclaimed Author of Goat Days (Aadujeevitham)",
@@ -59,7 +59,7 @@ const booksData = [
     descMl: "സൗഹൃദത്തിന്റെ എട്ട് ദളങ്ങളിലൂടെ ജീവിതത്തിന്റെ സങ്കീർണ്ണതകളും ആർദ്രതയും വരച്ചുകാട്ടുന്ന മനോഹരമായ നോവൽ. വായനക്കാരെ ജീവിതത്തിന്റെ വിസ്മയങ്ങളിലേക്ക് കൂട്ടിക്കൊണ്ടുപോകുന്ന രചന.",
     descEn: "A moving novel exploring the tender complexities of life through eight petals of friendship, guiding readers through the wonders of human existence.",
     endorsement: {
-      byMl: "മധുപാൽ (Madhupal)",
+      byMl: "മധുപാൽ",
       byEn: "Madhupal",
       roleMl: "സംവിധായകൻ, നടൻ, എഴുത്തുകാരൻ",
       roleEn: "Film Director, Actor & Author",
@@ -77,9 +77,9 @@ const i18n = {
     navVideos: "വീഡിയോകളും നിരൂപണങ്ങളും",
     navHow: "ഓർഡർ ചെയ്യുന്ന വിധം",
     cartTitle: "Your Cart",
-    heroBadge: "✨ ഔദ്യോഗിക സൈറ്റ് • വിമൽ ബാബു പി. (Official Site)",
+    heroBadge: "✨ ഔദ്യോഗിക പുസ്തകശാല",
     heroTitle: "ജീവിതത്തിന്റെ വിസ്മയങ്ങളും <span class='highlight'>ഹൃദയസ്പർശിയായ സൗഹൃദങ്ങളും</span>.",
-    heroSubtext: "വിമൽ ബാബു പി. രചിച്ച രണ്ട് ജനപ്രിയ നോവലുകൾ — 'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്', 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ'. ഓരോ പുസ്തകത്തിനും ₹270 മാത്രം. രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങുമ്പോൾ ₹500 മാത്രം (Free Delivery).",
+    heroSubtext: "വിമൽ ബാബു പി. രചിച്ച രണ്ട് ജനപ്രിയ നോവലുകൾ — 'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്', 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ'. ഓരോ പുസ്തകത്തിനും ₹270 മാത്രം. രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങുമ്പോൾ ₹500 മാത്രം (സൗജന്യ ഡെലിവറി).",
     btnViewBooks: "View Books",
     btnOrderCombo: "Order Both Books (₹500 Combo)",
     heroRating: "ബെന്യാമിൻ, മധുപാൽ എന്നിവരുടെ വിശിഷ്ട നിരൂപണം",
@@ -87,11 +87,11 @@ const i18n = {
     stat2Label: "യഥാർത്ഥ കോപ്പികൾ",
     stat3Label: "വായനക്കാരുടെ റേറ്റിംഗ്",
     stat4Label: "ഇൻസ്റ്റന്റ് ക്യൂആർ പേയ്മെന്റ്",
-    comboTitle: "പ്രത്യേക കോംബോ ഓഫർ (Special Combo)",
-    comboHeading: "രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങാം — ₹500 (Free Shipping)",
+    comboTitle: "പ്രത്യേക കോംബോ ഓഫർ",
+    comboHeading: "രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങാം — ₹500",
     comboSub: "'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്' + 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ'. നിങ്ങളുടെ വീട്ടിലേക്ക് നേരിട്ടെത്തും.",
     btnComboAdd: "Add Both Books (₹500)",
-    catalogLabel: "THE BOOKS • പുസ്തകങ്ങൾ",
+    catalogLabel: "പുസ്തകങ്ങൾ",
     catalogHeading: "വിമൽ ബാബു പി. യുടെ രചനകൾ",
     catalogSub: "ഓരോ പുസ്തകത്തിനും ₹270 മാത്രം. രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങുമ്പോൾ ₹500.",
     btnAddToCart: "Add to Cart",
@@ -127,8 +127,8 @@ const i18n = {
     step3Title: "Order Drafted to WhatsApp!",
     step3Sub: "Thank you! Your order details have been drafted to the author's WhatsApp. Please send your message along with the payment screenshot.",
     btnOpenWaAgain: "Open WhatsApp Again",
-    flashAlert: "<span class='flash-badge'>NEW</span> 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ' രണ്ടാം പതിപ്പ് (Edition 2) ഇപ്പോൾ ലഭ്യമാണ്! &nbsp;&bull;&nbsp; Order Now &rarr;",
-    authorName: "വിമൽ ബാബു പി. (Vimal Babu P.)",
+    flashAlert: "<span class='flash-badge'>പുതിയത്</span> 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ' രണ്ടാം പതിപ്പ് ഇപ്പോൾ ലഭ്യമാണ്! &nbsp;&bull;&nbsp; ഇപ്പോൾ ഓർഡർ ചെയ്യാം &rarr;",
+    authorName: "വിമൽ ബാബു പി.",
     authorBio: "സൗഹൃദങ്ങളുടെയും മനുഷ്യബന്ധങ്ങളുടെയും ആഴം തേടുന്ന എഴുത്തുകാരനും പ്രഭാഷകനും. 'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്', 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ' എന്നീ ശ്രദ്ധേയമായ കൃതികളുടെ രചയിതാവ്.",
     amazonHeading: "ആമസോൺ വഴിയും വാങ്ങാം",
     amazonSub: "ആമസോണിലൂടെ പുസ്തകം വാങ്ങാനും സംശയങ്ങൾ ചോദിക്കാനും താഴെയുള്ള ലിങ്കുകൾ ഉപയോഗിക്കാം."
@@ -234,6 +234,8 @@ const toastContainerEl = document.getElementById("toast-container");
 // 6. Language Switcher
 function setLanguage(lang) {
   currentLang = lang;
+  try { localStorage.setItem("souhrudam_lang", lang); } catch (e) {}
+  document.documentElement.lang = lang;
   document.querySelectorAll(".lang-btn").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
   });
@@ -650,16 +652,16 @@ function showCheckoutStep(stepNumber) {
     if (itemCount === 1 && dynamicQrContainerEl) {
       dynamicQrContainerEl.innerHTML = `
         <div class="qr-photo-crop">
-          <img src="assets/images/qr-270.jpg" alt="Google Pay QR for Vimal Babu - ₹270" class="qr-photo-img" />
+          <img src="assets/images/qr-270.jpg" alt="Payment QR ₹270" class="qr-photo-img" />
         </div>
-        <div class="qr-photo-caption">Vimal Babu &bull; Dhanlaxmi Bank Ltd &bull; ₹270 QR</div>
+        <div class="qr-photo-caption">Scan to pay ₹270</div>
       `;
     } else if (itemCount === 2 && dynamicQrContainerEl) {
       dynamicQrContainerEl.innerHTML = `
         <div class="qr-photo-crop">
-          <img src="assets/images/qr-500.jpg" alt="Google Pay QR for Vimal Babu - ₹500" class="qr-photo-img" />
+          <img src="assets/images/qr-500.jpg" alt="Payment QR ₹500" class="qr-photo-img" />
         </div>
-        <div class="qr-photo-caption">Vimal Babu &bull; Dhanlaxmi Bank Ltd &bull; ₹500 QR</div>
+        <div class="qr-photo-caption">Scan to pay ₹500</div>
       `;
     } else {
       generateUPIQRCode(totalAmount, `Souhrudam Order ${upiNote}`);
@@ -857,10 +859,9 @@ window.updateQuantity = updateQuantity;
 window.openCheckoutModal = openCheckoutModal;
 window.closeCheckoutModal = closeCheckoutModal;
 
-// Initialize on DOM load
+// Initialize on DOM load (defaults to English unless user previously toggled Malayalam)
 document.addEventListener("DOMContentLoaded", () => {
-  renderBooks();
-  updateCartUI();
+  setLanguage(currentLang);
 
   // Language buttons
   document.querySelectorAll(".lang-btn").forEach(btn => {
