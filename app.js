@@ -123,7 +123,12 @@ const i18n = {
     // Step 3 (Success)
     step3Title: "Order Drafted to WhatsApp!",
     step3Sub: "Thank you! Your order details have been drafted to the author's WhatsApp. Please send your message along with the payment screenshot.",
-    btnOpenWaAgain: "Open WhatsApp Again"
+    btnOpenWaAgain: "Open WhatsApp Again",
+    flashAlert: "<span class='flash-badge'>NEW</span> 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ' രണ്ടാം പതിപ്പ് (Edition 2) ഇപ്പോൾ ലഭ്യമാണ്! &nbsp;&bull;&nbsp; Order Now &rarr;",
+    authorName: "വിമൽ ബാബു പി. (Vimal Babu P.)",
+    authorBio: "സൗഹൃദങ്ങളുടെയും മനുഷ്യബന്ധങ്ങളുടെയും ആഴം തേടുന്ന എഴുത്തുകാരനും പ്രഭാഷകനും. 'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്', 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ' എന്നീ ശ്രദ്ധേയമായ കൃതികളുടെ രചയിതാവ്.",
+    amazonHeading: "ആമസോൺ വഴിയും വാങ്ങാം",
+    amazonSub: "ആമസോണിലൂടെ പുസ്തകം വാങ്ങാനും സംശയങ്ങൾ ചോദിക്കാനും താഴെയുള്ള ലിങ്കുകൾ ഉപയോഗിക്കാം."
   },
   en: {
     navBooks: "The Books",
@@ -179,7 +184,12 @@ const i18n = {
     // Step 3 (Success)
     step3Title: "Order Drafted to WhatsApp!",
     step3Sub: "Thank you! Your order details have been drafted to the author's WhatsApp. Please send your message along with the payment screenshot.",
-    btnOpenWaAgain: "Open WhatsApp Again"
+    btnOpenWaAgain: "Open WhatsApp Again",
+    flashAlert: "<span class='flash-badge'>NEW</span> Edition 2 of 'Ashtadalathile Sauhrudhangal' is now available! &nbsp;&bull;&nbsp; Order Now &rarr;",
+    authorName: "Vimal Babu P.",
+    authorBio: "Author and speaker exploring the depth of human friendships and relationships. Writer of the acclaimed novels 'Central Libraryile Suhruthu' and 'Ashtadhalathile Sauhrudhangal'.",
+    amazonHeading: "Shop on Amazon",
+    amazonSub: "Use the links below to order via Amazon or ask product questions directly."
   }
 };
 
@@ -263,6 +273,21 @@ function setLanguage(lang) {
   if (catalogHeading) catalogHeading.textContent = t.catalogHeading;
   const catalogSub = document.getElementById("catalog-sub");
   if (catalogSub) catalogSub.textContent = t.catalogSub;
+
+  // Update Flash Alert Scroll
+  document.querySelectorAll("[data-i18n='flashAlert']").forEach(el => {
+    el.innerHTML = t.flashAlert;
+  });
+
+  // Update Author Profile & Amazon Section
+  const authorName = document.getElementById("author-name");
+  if (authorName) authorName.textContent = t.authorName;
+  const authorBio = document.getElementById("author-bio");
+  if (authorBio) authorBio.textContent = t.authorBio;
+  const amazonHeading = document.getElementById("amazon-heading");
+  if (amazonHeading) amazonHeading.textContent = t.amazonHeading;
+  const amazonSub = document.getElementById("amazon-sub");
+  if (amazonSub) amazonSub.textContent = t.amazonSub;
 
   // Re-render book cards & cart
   renderBooks();
@@ -605,8 +630,30 @@ function showCheckoutStep(stepNumber) {
       `;
     }
 
-    // Generate dynamic QR code according to selection: ₹280 or ₹560
-    generateUPIQRCode(totalAmount, `Souhrudam Order ${upiNote}`);
+    // Display uploaded official GPay QR images for 1 book (₹270) and 2 books (₹500)
+    // Fallback to dynamic offline UPI QR generator for 3+ books
+    const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent("Vimal Babu P")}&am=${totalAmount}&cu=INR&tn=${encodeURIComponent(`Souhrudam Order ${upiNote}`)}`;
+    if (upiDeepLinkEl) {
+      upiDeepLinkEl.setAttribute("href", upiUri);
+    }
+
+    if (itemCount === 1 && dynamicQrContainerEl) {
+      dynamicQrContainerEl.innerHTML = `
+        <div class="qr-photo-crop">
+          <img src="assets/images/qr-270.jpg" alt="Google Pay QR for Vimal Babu - ₹270" class="qr-photo-img" />
+        </div>
+        <div class="qr-photo-caption">Vimal Babu &bull; Dhanlaxmi Bank Ltd &bull; ₹270 QR</div>
+      `;
+    } else if (itemCount === 2 && dynamicQrContainerEl) {
+      dynamicQrContainerEl.innerHTML = `
+        <div class="qr-photo-crop">
+          <img src="assets/images/qr-500.jpg" alt="Google Pay QR for Vimal Babu - ₹500" class="qr-photo-img" />
+        </div>
+        <div class="qr-photo-caption">Vimal Babu &bull; Dhanlaxmi Bank Ltd &bull; ₹500 QR</div>
+      `;
+    } else {
+      generateUPIQRCode(totalAmount, `Souhrudam Order ${upiNote}`);
+    }
   }
 
   // STEP 2: SUMMARY CONFIRMATION
