@@ -8,26 +8,26 @@ Official bookstore website for author **Vimal Babu P. (വിമൽ ബാബു
 
 1. **സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത് (Central Libraryile Suhruth)**
    - Author: വിമൽ ബാബു പി. (Vimal Babu P.)
-   - Price: ₹280
+   - Price: ₹270
    - Featured Endorsement: **ബെന്യാമിൻ (Benyamin)** — *"ഈ അക്ഷരങ്ങളിലൂടെ കടന്നു പോകുമ്പോൾ ശരിക്കും ഞാൻ സ്ഥലജലഭ്രമത്തിൽ പെട്ടു പോയി. തുടങ്ങിയാൽ തീരാതെ നിങ്ങൾ ഇതിന്റെ വായന അവസാനിപ്പിക്കില്ല എന്നത് എന്റെ ഉറപ്പ്..."*
 
 2. **അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ (Ashtadalathile Sauhridhangal)**
    - Author: വിമൽ ബാബു പി. (Vimal Babu P.)
-   - Price: ₹280
+   - Price: ₹270
    - Featured Endorsement: **മധുപാൽ (Madhupal)** — *"കാഴ്ചകൾ കാണുന്ന ഒരു കാണിയായി അഷ്ടദളത്തിൽ ഇരിക്കുമ്പോൾ ജീവിതമെന്ന വിസ്മയം കാണും..."*
 
 3. **Complete 2-Book Combo Set**
-   - Price: ₹560 (Free Postal Delivery across India)
+   - Price: ₹500 (Free Postal Delivery across India)
    - Complete 2-novel set with Free Postal Delivery across India directly from the author.
 
 ---
 
 ## ⚡ Checkout & Payment Flow
 
-1. **Cart & Selection:** Add single books (₹280) or the 2-book combo (₹560).
-2. **Step 1 — Instant Google Pay QR:** Dynamic, client-side offline QR code generates exact payment amounts for UPI apps (Google Pay, PhonePe, Paytm). Mobile users can tap to launch GPay directly.
+1. **Cart & Selection:** Add single books (₹270) or the 2-book combo (₹500).
+2. **Step 1 — Instant Google Pay QR:** Displays official GPay QR images for ₹270 (1 book) and ₹500 (2 books), with dynamic offline QR fallback for 3+ books.
 3. **Step 2 — Compact Delivery Form:** Small, clean inputs for Name, Phone, Delivery Address, PIN Code, and 12-digit UPI / GPay UTR reference number.
-4. **Step 3 — Direct WhatsApp Dispatch:** Automatically formats and drafts all customer order details directly to the author's WhatsApp (`wa.me`) for instant confirmation and dispatch.
+4. **Step 3 — Direct WhatsApp Dispatch:** Automatically formats and drafts all customer order details directly to the author's WhatsApp (`+91 701-285-0573`) for instant confirmation and dispatch.
 
 ---
 
