@@ -27,7 +27,7 @@ const booksData = [
     price: 270,
     originalPrice: 350,
     badgeMl: "സോഷ്യൽ മീഡിയ ഏറ്റെടുത്ത പുസ്തകം",
-    badgeEn: "Social Media Hit Novel",
+    badgeEn: "Social Media Hit • Short Stories",
     rating: 4.9,
     reviewsCount: 840,
     pages: 220,
