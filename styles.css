@@ -2171,3 +2171,299 @@ img, svg {
     font-size: 12px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   24. MOBILE PAGE TABS, VIDEO POPUP MODAL & HOW-TO-ORDER PAGE
+   -------------------------------------------------------------------------- */
+.mobile-page-tabs {
+  display: none;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--color-chalk);
+  padding: 6px 12px;
+  gap: 8px;
+  overflow-x: auto;
+  justify-content: center;
+}
+
+.mobile-tab {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-pencil);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 100px;
+  white-space: nowrap;
+  background-color: var(--color-mist);
+  border: 1px solid transparent;
+}
+
+.mobile-tab.active {
+  background-color: var(--color-lavender-wash);
+  color: var(--color-signal-blue);
+  border-color: #d0d5fa;
+}
+
+@media (max-width: 640px) {
+  .mobile-page-tabs {
+    display: flex;
+  }
+}
+
+/* Video Card Click-to-Play Cover (Single Active Player) */
+.video-play-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: #0f141e;
+  cursor: pointer;
+  display: block;
+  overflow: hidden;
+}
+
+.video-cover-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.52;
+  transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+.video-play-cover:hover .video-cover-bg {
+  transform: scale(1.04);
+  opacity: 0.65;
+}
+
+.video-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: radial-gradient(circle, rgba(15, 20, 30, 0.25) 0%, rgba(15, 20, 30, 0.62) 100%);
+}
+
+.video-play-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-signal-blue);
+  color: #ffffff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  box-shadow: 0 8px 24px rgba(26, 145, 240, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.video-play-cover:hover .video-play-circle {
+  transform: scale(1.08);
+  background-color: var(--color-deep-signal);
+}
+
+.video-play-label {
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.video-card-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.video-card-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-pencil);
+  margin: 0;
+  flex: 1;
+}
+
+.video-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.video-fs-btn {
+  padding: 7px 14px;
+  font-size: 12.5px;
+  min-height: 34px;
+  gap: 6px;
+}
+
+/* Centered Full Screen Video Popup Modal */
+.video-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 20, 30, 0.78);
+  backdrop-filter: blur(6px);
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.video-modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.video-modal-dialog {
+  background-color: #ffffff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 880px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+  transform: scale(0.95);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.video-modal-backdrop.open .video-modal-dialog {
+  transform: scale(1);
+}
+
+.video-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--color-chalk);
+  gap: 12px;
+}
+
+.video-modal-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-carbon);
+}
+
+.video-modal-frame-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background-color: #0f141e;
+}
+
+.video-modal-frame-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* How to Order Page Layout */
+.hto-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.hto-qr-card {
+  background-color: var(--color-lavender-wash);
+  border: 1px solid #d0d5fa;
+  border-radius: var(--radius-cards);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hto-price-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hto-price-pill {
+  background-color: #ffffff;
+  border: 1px solid var(--color-chalk);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  color: var(--color-pencil);
+}
+
+.hto-price-pill strong {
+  font-size: 20px;
+  color: var(--color-carbon);
+}
+
+.hto-price-pill.highlight {
+  border-color: var(--color-signal-blue);
+}
+
+.hto-price-pill.highlight strong {
+  color: var(--color-signal-blue);
+}
+
+.hto-upi-box {
+  background-color: #ffffff;
+  border: 1px solid var(--color-chalk);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--color-ink);
+}
+
+.hto-qr-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hto-qr-item {
+  background-color: #ffffff;
+  border: 1px solid var(--color-chalk);
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hto-qr-item img {
+  width: 100%;
+  border-radius: 6px;
+  display: block;
+}
+
+.hto-qr-item span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+@media (max-width: 900px) {
+  .hto-grid {
+    grid-template-columns: 1fr;
+  }
+}
