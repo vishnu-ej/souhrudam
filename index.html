@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Core Stylesheet with CSS Variables, Design Tokens & Tailwind v4 theme -->
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
 
@@ -53,14 +53,13 @@
 
       <nav>
         <ul class="nav-links">
-          <li><a href="#collection" id="nav-books" class="nav-link active">പുസ്തകങ്ങൾ</a></li>
-          <li><a href="reviews.html" id="nav-videos" class="nav-link">വീഡിയോകളും നിരൂപണങ്ങളും</a></li>
-          <li><a href="#how-it-works" id="nav-how" class="nav-link">ഓർഡർ ചെയ്യുന്ന വിധം</a></li>
+          <li><a href="index.html" id="nav-books" class="nav-link active">പുസ്തകങ്ങൾ</a></li>
+          <li><a href="endorsements.html" id="nav-reviews" class="nav-link">അഭിപ്രായങ്ങൾ</a></li>
+          <li><a href="how-to-order.html" id="nav-how" class="nav-link">ഓർഡർ ചെയ്യുന്ന വിധം</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="reviews.html" class="btn-outline mobile-reviews-btn" id="nav-videos-mobile">Reviews</a>
         <!-- Language Toggle Bar: Default Malayalam with English toggle -->
         <div class="lang-toggle-wrap" aria-label="Language Selector">
           <button class="lang-btn active" data-lang="ml" title="മലയാളം">മലയാളം</button>
@@ -80,6 +79,13 @@
   </header>
   </div>
 
+  <!-- Mobile Sub-Nav Links -->
+  <div class="mobile-page-tabs">
+    <a href="index.html" class="mobile-tab active">The Books</a>
+    <a href="endorsements.html" class="mobile-tab">Endorsements</a>
+    <a href="how-to-order.html" class="mobile-tab">How to Order</a>
+  </div>
+
   <!-- =========================================================================
        2. HERO SECTION
        ========================================================================= -->
@@ -94,7 +100,7 @@
             ജീവിതത്തിന്റെ വിസ്മയങ്ങളും <span class="highlight">ഹൃദയസ്പർശിയായ സൗഹൃദങ്ങളും</span>.
           </h1>
           <p id="hero-subtext" class="hero-subtext malayalam-font">
-            വിമൽ ബാബു പി. രചിച്ച രണ്ട് ജനപ്രിയ നോവലുകൾ — 'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്', 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ'. ഓരോ പുസ്തകത്തിനും ₹280 മാത്രം. രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങുമ്പോൾ സൗജന്യ ഡെലിവറി (₹560).
+            വിമൽ ബാബു പി. രചിച്ച രണ്ട് ജനപ്രിയ നോവലുകൾ — 'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്', 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ'. ഓരോ പുസ്തകത്തിനും ₹270 മാത്രം. രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങുമ്പോൾ ₹500 മാത്രം (Free Delivery).
           </p>
 
           <div class="hero-cta-group">
@@ -103,7 +109,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
             <button onclick="addComboToCart()" id="btn-hero-combo" class="btn-outline">
-              Order Both Books (₹560 Combo)
+              Order Both Books (₹500 Combo)
             </button>
           </div>
 
@@ -123,7 +129,7 @@
             <div class="hero-duo-caption">
               <div>
                 <strong style="color: var(--color-carbon); font-size: 14px;">2 Books Collection</strong>
-                <div style="font-size: 12px; color: var(--color-pencil);">₹280 each &bull; Direct from Author</div>
+                <div style="font-size: 12px; color: var(--color-pencil);">₹270 each &bull; Both for ₹500</div>
               </div>
               <span class="chip chip-mint" style="font-size: 12px;">Google Pay Ready</span>
             </div>
@@ -142,7 +148,7 @@
         <div class="stat-item">
           <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
           <div>
-            <div class="stat-number">₹280</div>
+            <div class="stat-number">₹270</div>
             <div id="stat1-label" class="stat-label">ഓരോ പുസ്തകത്തിനും</div>
           </div>
         </div>
@@ -183,7 +189,7 @@
         <div id="catalog-label" class="section-label">THE BOOKS • പുസ്തകങ്ങൾ</div>
         <h2 id="catalog-heading" class="section-title malayalam-font">വിമൽ ബാബു പി. യുടെ രചനകൾ</h2>
         <p id="catalog-sub" class="section-desc malayalam-font">
-          ഓരോ പുസ്തകത്തിനും ₹280 മാത്രം. രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങുമ്പോൾ സൗജന്യ ഡെലിവറി (Free Delivery).
+          ഓരോ പുസ്തകത്തിനും ₹270 മാത്രം. രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങുമ്പോൾ ₹500 (Free Delivery).
         </p>
       </div>
 
@@ -191,14 +197,14 @@
       <div class="combo-banner">
         <div>
           <div id="combo-chip" class="chip chip-mint" style="margin-bottom: 8px;">പ്രത്യേക കോംബോ ഓഫർ (Special Combo)</div>
-          <h3 id="combo-heading" class="combo-banner-title malayalam-font">രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങാം — ₹560 (Free Shipping)</h3>
+          <h3 id="combo-heading" class="combo-banner-title malayalam-font">രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങാം — ₹500 (Free Shipping)</h3>
           <p id="combo-sub" class="combo-banner-sub malayalam-font">
             'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്' + 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ'. നിങ്ങളുടെ വീട്ടിലേക്ക് നേരിട്ടെത്തും.
           </p>
         </div>
         <div>
           <button onclick="addComboToCart()" id="btn-combo-add" class="btn-primary" style="white-space: nowrap;">
-            Add Both Books (₹560)
+            Add Both Books (₹500)
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
           </button>
         </div>
@@ -212,56 +218,12 @@
   </section>
 
   <!-- =========================================================================
-       5. ENDORSEMENTS & HOW IT WORKS
+       5. ABOUT THE AUTHOR (Endorsements & How to Order live on separate pages)
        ========================================================================= -->
-  <section id="endorsements" class="author-section">
+  <section class="author-section" style="padding: 36px 0 48px 0;">
     <div class="container">
-      <div class="author-grid-container">
-        <!-- Poster Frame showing Benyamin & Madhupal Endorsements -->
-        <div class="poster-frame">
-          <img src="assets/images/endorsements-poster.jpg" alt="ബെന്യാമിൻ, മധുപാൽ എന്നിവരുടെ നിരൂപണം" class="poster-img" />
-          <div style="padding: 12px 6px 0 6px; text-align: center; font-size: 13px; color: var(--color-pencil);" class="malayalam-font">
-            സാഹിത്യ-ചലച്ചിത്ര രംഗത്തെ പ്രമുഖർ ഹൃദയപൂർവ്വം പങ്കുവെച്ച വായനാനുഭവം.
-          </div>
-        </div>
-
-        <!-- How Ordering Works Step List Card -->
-        <div class="step-list-card">
-          <div style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-signal-blue);">
-            How Ordering Works
-          </div>
-          <h3 style="font-size: 22px; font-weight: 700; color: var(--color-carbon); margin-bottom: 6px;" class="malayalam-font">
-            ലളിതമായ 3 ഘട്ടങ്ങളിലൂടെ പുസ്തകം സ്വന്തമാക്കാം
-          </h3>
-
-          <div class="step-row active">
-            <div class="step-num">01.</div>
-            <div>
-              <div class="step-title malayalam-font">Google Pay QR സ്കാൻ ചെയ്ത് പണമടയ്ക്കുക</div>
-              <div class="step-desc malayalam-font">ഒരു പുസ്തകത്തിന് ₹280, രണ്ടിനും കൂടി ₹560 കൃത്യമായി സ്കാൻ ചെയ്ത് അടയ്ക്കുക.</div>
-            </div>
-          </div>
-
-          <div class="step-row">
-            <div class="step-num">02.</div>
-            <div>
-              <div class="step-title malayalam-font">വിവരങ്ങളും Payment ID യും നൽകുക</div>
-              <div class="step-desc malayalam-font">നിങ്ങളുടെ പേര്, ഫോൺ നമ്പർ, വിലാസം, GPay UTR നമ്പർ എന്നിവ രേഖപ്പെടുത്തുക.</div>
-            </div>
-          </div>
-
-          <div class="step-row">
-            <div class="step-num">03.</div>
-            <div>
-              <div class="step-title malayalam-font">വാട്സാപ്പിലേക്ക് നേരിട്ട് ഓർഡർ അയക്കുക</div>
-              <div class="step-desc malayalam-font">'Send' ക്ലിക്ക് ചെയ്യുമ്പോൾ എല്ലാ വിവരങ്ങളും എഴുത്തുകാരന്റെ വാട്സാപ്പിൽ ഡ്രാഫ്റ്റ് ആവുന്നു.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- About the Author Profile Card -->
-      <div class="author-profile-card">
+      <div class="author-profile-card" style="margin-top: 0;">
         <div class="author-avatar-wrap">
           <img src="assets/images/vimal-profile.jpg" alt="Vimal Babu P. (വിമൽ ബാബു പി.)" class="author-avatar-img" loading="lazy" />
         </div>
@@ -271,41 +233,14 @@
           <p id="author-bio" class="author-profile-bio malayalam-font">
             സൗഹൃദങ്ങളുടെയും മനുഷ്യബന്ധങ്ങളുടെയും ആഴം തേടുന്ന എഴുത്തുകാരനും പ്രഭാഷകനും. 'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്', 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ' എന്നീ ശ്രദ്ധേയമായ കൃതികളുടെ രചയിതാവ്.
           </p>
-        </div>
-      </div>
-
-      <!-- 4-Up Feature Tiles Row -->
-      <div id="how-it-works" class="tiles-grid">
-        <div class="feature-tile">
-          <div class="feature-tile-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4-12 12H6v-4L18 2z"/></svg>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="endorsements.html" class="btn-outline" style="text-decoration: none; font-size: 13px; padding: 8px 14px;">
+              Watch Videos &amp; Reviews &rarr;
+            </a>
+            <a href="how-to-order.html" class="btn-ghost" style="text-decoration: none; font-size: 13px; padding: 8px 12px;">
+              How to Order &rarr;
+            </a>
           </div>
-          <h3 class="feature-tile-title malayalam-font">യഥാർത്ഥ പതിപ്പുകൾ</h3>
-          <p class="feature-tile-desc malayalam-font">എഴുത്തുകാരനിൽ നിന്നും നേരിട്ട് നിങ്ങളുടെ കൈകളിലെത്തുന്ന ഒറിജിനൽ പുസ്തകങ്ങൾ.</p>
-        </div>
-
-        <div class="feature-tile">
-          <div class="feature-tile-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
-          </div>
-          <h3 class="feature-tile-title malayalam-font">ഗൂഗിൾ പേ ക്യൂആർ (Google Pay)</h3>
-          <p class="feature-tile-desc malayalam-font">ഏതൊരു UPI ആപ്പ് (GPay, PhonePe, Paytm) വഴിയും സുരക്ഷിതമായ നേരിട്ടുള്ള പേയ്‌മെന്റ്.</p>
-        </div>
-
-        <div class="feature-tile">
-          <div class="feature-tile-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </div>
-          <h3 class="feature-tile-title malayalam-font">വേഗത്തിലുള്ള ഡെലിവറി</h3>
-          <p class="feature-tile-desc malayalam-font">കേരളത്തിലും ഇന്ത്യയിലുടനീളവും വേഗത്തിലുള്ള വിശ്വസനീയമായ പോസ്റ്റൽ ഡെലിവറി.</p>
-        </div>
-
-        <div class="feature-tile">
-          <div class="feature-tile-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <h3 class="feature-tile-title malayalam-font">നേരിട്ടുള്ള വാട്സാപ്പ് സപ്പോർട്ട്</h3>
-          <p class="feature-tile-desc malayalam-font">സംശയങ്ങൾക്കോ വിവരങ്ങൾക്കോ എഴുത്തുകാരനുമായി നേരിട്ട് വാട്സാപ്പിൽ ബന്ധപ്പെടാം.</p>
         </div>
       </div>
     </div>
@@ -386,18 +321,18 @@
         <div>
           <h4 class="footer-col-title">പുസ്തകങ്ങൾ (Books)</h4>
           <ul class="footer-links">
-            <li><a href="#collection" class="footer-link malayalam-font">സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത് (₹280)</a></li>
-            <li><a href="#collection" class="footer-link malayalam-font">അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ (₹280)</a></li>
-            <li><a href="#collection" class="footer-link malayalam-font">രണ്ട് പുസ്തകങ്ങളുടെ കോംബോ (₹560)</a></li>
+            <li><a href="#collection" class="footer-link malayalam-font">സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത് (₹270)</a></li>
+            <li><a href="#collection" class="footer-link malayalam-font">അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ (₹270)</a></li>
+            <li><a href="#collection" class="footer-link malayalam-font">രണ്ട് പുസ്തകങ്ങളുടെ കോംബോ (₹500)</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="footer-col-title">പേയ്മെന്റ് &amp; സഹായം</h4>
           <ul class="footer-links">
-            <li><a href="#how-it-works" class="footer-link">Google Pay QR Checkout</a></li>
-            <li><a href="#how-it-works" class="footer-link">UPI: vimalbabup@okaxis</a></li>
-            <li><a href="#how-it-works" class="footer-link">Free Delivery on 2 Books</a></li>
+            <li><a href="how-to-order.html" class="footer-link">Google Pay QR Checkout</a></li>
+            <li><a href="endorsements.html" class="footer-link">Videos &amp; Endorsements</a></li>
+            <li><a href="how-to-order.html" class="footer-link">Free Delivery on 2 Books</a></li>
           </ul>
         </div>
 
@@ -407,7 +342,7 @@
             ഓർഡർ വിവരങ്ങൾക്കോ സ്ക്രീൻഷോട്ട് അയക്കാനോ ബന്ധപ്പെടുക:
           </p>
           <div style="font-family: monospace; font-size: 14px; color: var(--color-signal-blue); font-weight: 700;">
-            WhatsApp: +91 98765 43210
+            WhatsApp: +91 701-285-0573
           </div>
         </div>
       </div>
@@ -512,7 +447,7 @@
 
             <div style="font-size: 13.5px; color: var(--color-pencil);">
               Total Payable Amount:
-              <div id="gpay-payable-amount" class="payable-highlight">₹280</div>
+              <div id="gpay-payable-amount" class="payable-highlight">₹270</div>
             </div>
 
             <!-- DYNAMIC QR CODE CONTAINER -->
@@ -554,7 +489,7 @@
           </div>
 
           <div id="details-step-amount-badge" class="chip chip-mint" style="align-self: flex-start; font-size: 11.5px; font-weight: 600; padding: 3px 10px;">
-            Amount Paid: ₹280
+            Amount Paid: ₹270
           </div>
 
           <form id="details-form" class="form-grid" onsubmit="return false;" style="gap: 10px;">
@@ -653,6 +588,6 @@
   <script src="assets/js/qrcode.min.js"></script>
 
   <!-- Main JavaScript File -->
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
