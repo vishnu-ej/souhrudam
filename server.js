@@ -39,6 +39,7 @@ const SECURITY_HEADERS = {
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https:",
     "connect-src 'self'",
+    "frame-src 'self' https://drive.google.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self' https://wa.me",
