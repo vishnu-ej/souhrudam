@@ -2576,3 +2576,19 @@ img, svg {
     padding: 6px 10px;
   }
 }
+
+.brand-logo-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+@media (max-width: 640px) {
+  .brand-logo-img {
+    width: 28px;
+    height: 28px;
+  }
+}
