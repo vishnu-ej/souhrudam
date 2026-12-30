@@ -72,6 +72,7 @@ const i18n = {
   ml: {
     navBooks: "പുസ്തകങ്ങൾ",
     navReviews: "അഭിപ്രായങ്ങൾ",
+    navVideos: "വീഡിയോകളും നിരൂപണങ്ങളും",
     navHow: "ഓർഡർ ചെയ്യുന്ന വിധം",
     cartTitle: "Your Cart",
     heroBadge: "✨ ഔദ്യോഗിക സൈറ്റ് • വിമൽ ബാബു പി. (Official Site)",
@@ -133,6 +134,7 @@ const i18n = {
   en: {
     navBooks: "The Books",
     navReviews: "Endorsements",
+    navVideos: "Videos & Reviews",
     navHow: "How to Order",
     cartTitle: "Your Cart",
     heroBadge: "✨ Official Bookstore • Vimal Babu P.",
@@ -241,6 +243,8 @@ function setLanguage(lang) {
   if (navBooks) navBooks.textContent = t.navBooks;
   const navReviews = document.getElementById("nav-reviews");
   if (navReviews) navReviews.textContent = t.navReviews;
+  const navVideos = document.getElementById("nav-videos");
+  if (navVideos) navVideos.textContent = t.navVideos;
   const navHow = document.getElementById("nav-how");
   if (navHow) navHow.textContent = t.navHow;
 
