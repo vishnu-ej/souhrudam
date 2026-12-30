@@ -32,13 +32,13 @@ const booksData = [
     reviewsCount: 840,
     pages: 220,
     image: "assets/images/central-library.jpg",
-    descMl: "സെൻട്രൽ ലൈബ്രറിയുടെ നിശബ്ദതയിൽ വിരിഞ്ഞ അസാധാരണമായ സൗഹൃദത്തിന്റെയും ആഴമേറിയ മനുഷ്യബന്ധങ്ങളുടെയും ഹൃദയസ്പർശിയായ നോവൽ. സോഷ്യൽ മീഡിയയിൽ ഏറെ ചർച്ച ചെയ്യപ്പെട്ട കൃതി.",
-    descEn: "A touching novel of profound human bonding born in the quiet corridors of the Central Library. Celebrated widely across social media.",
+    descMl: "സെൻട്രൽ ലൈബ്രറിയുടെ നിശബ്ദതയിൽ വിരിഞ്ഞ അസാധാരണമായ സൗഹൃദത്തിന്റെയും ആഴമേറിയ മനുഷ്യബന്ധങ്ങളുടെയും ഹൃദയസ്പർശിയായ കഥാസമാഹാരം. ബെന്യാമിൻ അവതാരിക എഴുതിയ ഈ കൃതി സോഷ്യൽ മീഡിയയിൽ ഏറെ ചർച്ച ചെയ്യപ്പെട്ടതാണ്.",
+    descEn: "A touching short story collection (kadha samaharam) of profound human bonding born in the quiet corridors of the Central Library, with a foreword (avathaarika) by Benyamin.",
     endorsement: {
       byMl: "ബെന്യാമിൻ",
       byEn: "Benyamin",
-      roleMl: "പ്രശസ്ത സാഹിത്യകാരൻ (ആടുജീവിതം രചയിതാവ്)",
-      roleEn: "Acclaimed Author of Goat Days (Aadujeevitham)",
+      roleMl: "പ്രശസ്ത സാഹിത്യകാരൻ • അവതാരിക",
+      roleEn: "Acclaimed Author of Goat Days • Foreword (Avathaarika)",
       quoteMl: "ഈ അക്ഷരങ്ങളിലൂടെ കടന്നു പോകുമ്പോൾ ശരിക്കും ഞാൻ സ്ഥലജലഭ്രമത്തിൽ പെട്ടു പോയി. തുടങ്ങിയാൽ തീരാതെ നിങ്ങൾ ഇതിന്റെ വായന അവസാനിപ്പിക്കില്ല എന്നത് എന്റെ ഉറപ്പ്..",
       quoteEn: "Passing through these words, I was genuinely captivated in wonder. I assure you that once begun, you will not put it down until the very end."
     }
@@ -79,11 +79,12 @@ const i18n = {
     cartTitle: "Your Cart",
     heroBadge: "✨ ഔദ്യോഗിക പുസ്തകശാല",
     heroTitle: "ജീവിതത്തിന്റെ വിസ്മയങ്ങളും <span class='highlight'>ഹൃദയസ്പർശിയായ സൗഹൃദങ്ങളും</span>.",
-    heroSubtext: "വിമൽ ബാബു പി. രചിച്ച രണ്ട് ജനപ്രിയ നോവലുകൾ — 'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്', 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ'. ഓരോ പുസ്തകത്തിനും ₹270 മാത്രം. രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങുമ്പോൾ ₹500 മാത്രം (സൗജന്യ ഡെലിവറി).",
+    heroSubtext: "വിമൽ ബാബു പി. രചിച്ച രണ്ട് ശ്രദ്ധേയമായ കൃതികൾ — 'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്' (കഥാസമാഹാരം), 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ' (നോവൽ).",
     btnViewBooks: "View Books",
-    btnOrderCombo: "Order Both Books (₹500 Combo)",
+    btnOrderCombo: "Order Both Books",
     heroRating: "ബെന്യാമിൻ, മധുപാൽ എന്നിവരുടെ വിശിഷ്ട നിരൂപണം",
-    stat1Label: "ഓരോ പുസ്തകത്തിനും",
+    stat1Num: "2",
+    stat1Label: "കഥാസമാഹാരവും നോവലും",
     stat2Label: "യഥാർത്ഥ കോപ്പികൾ",
     stat3Label: "വായനക്കാരുടെ റേറ്റിംഗ്",
     stat4Label: "ഇൻസ്റ്റന്റ് ക്യൂആർ പേയ്മെന്റ്",
@@ -93,7 +94,7 @@ const i18n = {
     btnComboAdd: "Add Both Books (₹500)",
     catalogLabel: "പുസ്തകങ്ങൾ",
     catalogHeading: "വിമൽ ബാബു പി. യുടെ രചനകൾ",
-    catalogSub: "ഓരോ പുസ്തകത്തിനും ₹270 മാത്രം. രണ്ട് പുസ്തകങ്ങളും ഒരുമിച്ച് വാങ്ങുമ്പോൾ ₹500.",
+    catalogSub: "കഥാസമാഹാരവും നോവലും — എഴുത്തുകാരനിൽ നിന്നും നേരിട്ട് നിങ്ങളുടെ കൈകളിലേക്ക്.",
     btnAddToCart: "Add to Cart",
     cartSubtotal: "Subtotal",
     cartShipping: "Shipping",
@@ -141,11 +142,12 @@ const i18n = {
     cartTitle: "Your Cart",
     heroBadge: "✨ Official Bookstore • Vimal Babu P.",
     heroTitle: "Stories of wonder and <span class='highlight'>heartfelt human connections</span>.",
-    heroSubtext: "Two popular novels written by Vimal Babu P. — 'Central Libraryile Suhruth' & 'Ashtadalathile Sauhridhangal'. Just ₹270 per book. Get both books together for ₹500 (Free Delivery).",
+    heroSubtext: "Two acclaimed works by Vimal Babu P. — 'Central Libraryile Suhruth' (short story collection) & 'Ashtadalathile Sauhridhangal' (novel).",
     btnViewBooks: "View Books",
-    btnOrderCombo: "Order Both Books (₹500 Combo)",
+    btnOrderCombo: "Order Both Books",
     heroRating: "Celebrated by prominent authors Benyamin & Madhupal",
-    stat1Label: "Per Book Price",
+    stat1Num: "2 Books",
+    stat1Label: "Short Stories & Novel",
     stat2Label: "Direct from Author",
     stat3Label: "Reader Rating",
     stat4Label: "Instant QR Payment",
@@ -154,8 +156,8 @@ const i18n = {
     comboSub: "'Central Libraryile Suhruth' + 'Ashtadalathile Sauhridhangal'. Delivered directly to your home.",
     btnComboAdd: "Add Both Books (₹500)",
     catalogLabel: "THE BOOKS",
-    catalogHeading: "Novels by Vimal Babu P.",
-    catalogSub: "₹270 per book. Order both books together for ₹500 with Free Postal Delivery.",
+    catalogHeading: "Books by Vimal Babu P.",
+    catalogSub: "Short story collection & novel — delivered directly from the author.",
     btnAddToCart: "Add to Cart",
     cartSubtotal: "Subtotal",
     cartShipping: "Shipping",
@@ -191,7 +193,7 @@ const i18n = {
     btnOpenWaAgain: "Open WhatsApp Again",
     flashAlert: "<span class='flash-badge'>NEW</span> Edition 2 of 'Ashtadalathile Sauhrudhangal' is now available! &nbsp;&bull;&nbsp; Order Now &rarr;",
     authorName: "Vimal Babu P.",
-    authorBio: "Author and speaker exploring the depth of human friendships and relationships. Writer of the acclaimed novels 'Central Libraryile Suhruthu' and 'Ashtadhalathile Sauhrudhangal'.",
+    authorBio: "Author and speaker exploring the depth of human friendships and relationships. Writer of the acclaimed short story collection 'Central Libraryile Suhruthu' and the novel 'Ashtadhalathile Sauhrudhangal'.",
     amazonHeading: "Shop on Amazon",
     amazonSub: "Use the links below to order via Amazon or ask product questions directly."
   }
@@ -251,6 +253,18 @@ function setLanguage(lang) {
   if (navVideos) navVideos.textContent = t.navVideos;
   const navHow = document.getElementById("nav-how");
   if (navHow) navHow.textContent = t.navHow;
+
+  // Update Stats Band
+  const stat1Num = document.getElementById("stat1-num");
+  if (stat1Num) stat1Num.textContent = t.stat1Num;
+  const stat1Label = document.getElementById("stat1-label");
+  if (stat1Label) stat1Label.textContent = t.stat1Label;
+  const stat2Label = document.getElementById("stat2-label");
+  if (stat2Label) stat2Label.textContent = t.stat2Label;
+  const stat3Label = document.getElementById("stat3-label");
+  if (stat3Label) stat3Label.textContent = t.stat3Label;
+  const stat4Label = document.getElementById("stat4-label");
+  if (stat4Label) stat4Label.textContent = t.stat4Label;
 
   // Update Hero
   const heroBadge = document.getElementById("hero-badge");
