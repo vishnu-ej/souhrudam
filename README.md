@@ -1,6 +1,6 @@
 # Souhrudam (സൗഹൃദം) — Official Author Bookstore
 
-Official bookstore website for author **Vimal Babu P. (വിമൽ ബാബു പി.)**, offering copies of his celebrated novels with an instant Google Pay / UPI checkout flow and direct WhatsApp order dispatching.
+Official bookstore website for author **Vimal Babu P. (വിമൽ ബാബു പി.)**, offering copies of his celebrated short story collection and novel with an instant Google Pay / UPI checkout flow and direct WhatsApp order dispatching.
 
 ---
 
@@ -18,7 +18,7 @@ Official bookstore website for author **Vimal Babu P. (വിമൽ ബാബു
 
 3. **Complete 2-Book Combo Set**
    - Price: ₹500 (Free Postal Delivery across India)
-   - Complete 2-novel set with Free Postal Delivery across India directly from the author.
+   - Complete 2-book set (short story collection + novel) with Free Postal Delivery across India directly from the author.
 
 ---
 
