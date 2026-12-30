@@ -241,11 +241,17 @@ img, svg {
 }
 
 /* --------------------------------------------------------------------------
-   4. NAVIGATION BAR (Sticky, 64px, 1px Chalk border)
+   4. STICKY TOP WRAPPER & NAVIGATION BAR
    -------------------------------------------------------------------------- */
-.navbar {
+.sticky-top-header {
   position: sticky;
   top: 0;
+  z-index: 45;
+  width: 100%;
+}
+
+.navbar {
+  position: relative;
   z-index: 40;
   height: 64px;
   background-color: rgba(255, 255, 255, 0.95);
