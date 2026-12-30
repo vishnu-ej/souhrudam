@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,13 +7,13 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <title>Endorsements &amp; Videos — Souhrudam (സൗഹൃദം)</title>
+  <title>Endorsements &amp; Video Gallery — Souhrudam</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
 
@@ -55,8 +55,8 @@
 
         <div class="nav-actions">
           <div class="lang-toggle-wrap" aria-label="Language Selector">
-            <button class="lang-btn active" data-lang="ml" title="മലയാളം">മലയാളം</button>
-            <button class="lang-btn" data-lang="en" title="English">English</button>
+            <button class="lang-btn" data-lang="ml" title="മലയാളം">മലയാളം</button>
+            <button class="lang-btn active" data-lang="en" title="English">English</button>
           </div>
           <a href="index.html#collection" class="btn-primary nav-page-btn" style="color: #fff;">
             Order Books
@@ -77,10 +77,10 @@
   <section class="reviews-hero">
     <div class="container">
       <div class="section-header" style="margin-bottom: 0;">
-        <div class="section-label">ENDORSEMENTS &amp; VIDEOS</div>
-        <h1 class="section-title malayalam-font" style="font-size: 32px;" data-end-i18n="pageTitle">വീഡിയോകളും വിശിഷ്ട നിരൂപണങ്ങളും</h1>
+        <div class="section-label">VIDEO GALLERY &amp; ENDORSEMENTS</div>
+        <h1 class="section-title malayalam-font" style="font-size: 32px;" data-end-i18n="pageTitle">Endorsements &amp; Video Gallery</h1>
         <p class="section-desc malayalam-font" data-end-i18n="pageSub">
-          വിമൽ ബാബു പി. യുടെ പുസ്തകങ്ങളുടെ പ്രകാശന വീഡിയോകളും പ്രശസ്ത സാഹിത്യകാരന്മാരുടെ നിരൂപണങ്ങളും ഇവിടെ കാണാം.
+          Watch book launch highlights, teasers, and read acclaimed endorsements.
         </p>
       </div>
     </div>
@@ -219,7 +219,7 @@
         </div>
 
         <div class="poster-frame">
-          <img src="assets/images/endorsements-poster.jpg" alt="ബെന്യാമിൻ, മധുപാൽ എന്നിവരുടെ നിരൂപണം" class="poster-img" loading="lazy" />
+          <img src="assets/images/endorsements-poster.jpg" alt="Benyamin and Madhupal endorsements poster" class="poster-img" />
         </div>
       </div>
     </div>
@@ -244,7 +244,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom" style="border-top: none; padding-top: 0;">
-        <div>&copy; 2026 വിമൽ ബാബു പി. (Vimal Babu P.) All rights reserved.</div>
+        <div>&copy; 2026 Souhrudam. All rights reserved.</div>
         <div>WhatsApp: +91 701-285-0573 &bull; <a href="index.html" class="footer-link">Back to Home Store</a></div>
       </div>
     </div>
@@ -324,27 +324,27 @@
       if (e.key === 'Escape') closeVideoModal();
     });
 
-    // Bilingual toggle
+    // Bilingual toggle (defaults to English, synced via localStorage)
     const endDict = {
       ml: {
-        flashAlert: "<span class='flash-badge'>NEW</span> 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ' രണ്ടാം പതിപ്പ് (Edition 2) ഇപ്പോൾ ലഭ്യമാണ്! &nbsp;&bull;&nbsp; Order Now &rarr;",
+        flashAlert: "<span class='flash-badge'>പുതിയത്</span> 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ' രണ്ടാം പതിപ്പ് ഇപ്പോൾ ലഭ്യമാണ്! &nbsp;&bull;&nbsp; ഇപ്പോൾ ഓർഡർ ചെയ്യാം &rarr;",
         navBooks: "പുസ്തകങ്ങൾ",
         navReviews: "അഭിപ്രായങ്ങൾ",
         navHow: "ഓർഡർ ചെയ്യുന്ന വിധം",
-        pageTitle: "വീഡിയോകളും വിശിഷ്ട നിരൂപണങ്ങളും",
-        pageSub: "വിമൽ ബാബു പി. യുടെ പുസ്തകങ്ങളുടെ പ്രകാശന വീഡിയോകളും പ്രശസ്ത സാഹിത്യകാരന്മാരുടെ നിരൂപണങ്ങളും ഇവിടെ കാണാം.",
+        pageTitle: "വീഡിയോ ഗാലറിയും നിരൂപണങ്ങളും",
+        pageSub: "പുസ്തക പ്രകാശന വീഡിയോകളും പ്രശസ്ത സാഹിത്യകാരന്മാരുടെ നിരൂപണങ്ങളും ഇവിടെ കാണാം.",
         v1Title: "പുസ്തക പ്രകാശന പ്രസംഗം — കൃതി 2020",
-        v1Desc: "കേരള അന്താരാഷ്ട്ര പുസ്തകോത്സവത്തിൽ (കൃതി 2020) പ്രസാധകൻ പുസ്തകത്തെക്കുറിച്ച് സംസാരിക്കുന്നു.",
+        v1Desc: "കേരള അന്താരാഷ്ട്ര പുസ്തകോത്സവത്തിൽ പ്രസാധകൻ പുസ്തകത്തെക്കുറിച്ച് സംസാരിക്കുന്നു.",
         v2Title: "സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത് — പ്രകാശനവും പ്രശംസകളും",
-        v2Desc: "ബെന്യാമിന്റെ വാക്കുകൾ, പ്രസാധകന്റെ അനുഭവം, കൃതി 2020 വേദിയിലെ പ്രകാശന മുഹൂർത്തങ്ങൾ.",
+        v2Desc: "ബെന്യാമിന്റെ വാക്കുകൾ, പ്രസാധകന്റെ അനുഭവം, പ്രകാശന മുഹൂർത്തങ്ങൾ.",
         v3Title: "അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ — ഔദ്യോഗിക ടീസർ",
         v3Desc: "വായനക്കാരുടെ അഭിപ്രായങ്ങളും മധുപാലിന്റെ ആശംസകളുമായി പുസ്തകത്തിന്റെ ഔദ്യോഗിക ടീസർ.",
         reviewsHeading: "വിശിഷ്ട നിരൂപണങ്ങൾ",
         quote1: "\"ഈ അക്ഷരങ്ങളിലൂടെ കടന്നു പോകുമ്പോൾ ശരിക്കും ഞാൻ സ്ഥലജലഭ്രമത്തിൽ പെട്ടു പോയി. തുടങ്ങിയാൽ തീരാതെ നിങ്ങൾ ഇതിന്റെ വായന അവസാനിപ്പിക്കില്ല എന്നത് എന്റെ ഉറപ്പ്..\"",
-        author1: "ബെന്യാമിൻ (Benyamin)",
-        role1: "പ്രശസ്ത സാഹിത്യകാരൻ (ആടുജീവിതം രചയിതാവ്)",
+        author1: "ബെന്യാമിൻ",
+        role1: "പ്രശസ്ത സാഹിത്യകാരൻ",
         quote2: "\"കാഴ്ചകൾ കാണുന്ന ഒരു കാണിയായി അഷ്ടദളത്തിൽ ഇരിക്കുമ്പോൾ ജീവിതമെന്ന വിസ്മയം കാണും..\"",
-        author2: "മധുപാൽ (Madhupal)",
+        author2: "മധുപാൽ",
         role2: "സംവിധായകൻ, നടൻ, എഴുത്തുകാരൻ"
       },
       en: {
@@ -352,10 +352,10 @@
         navBooks: "The Books",
         navReviews: "Endorsements",
         navHow: "How to Order",
-        pageTitle: "Videos & Endorsements",
-        pageSub: "Watch book launch highlights, teasers, and read acclaimed endorsements for Vimal Babu P.'s novels.",
+        pageTitle: "Endorsements & Video Gallery",
+        pageSub: "Watch book launch highlights, teasers, and read acclaimed endorsements.",
         v1Title: "Book Launch Speech — Krithi 2020",
-        v1Desc: "Publisher's address introducing Vimal Babu P.'s novel at the International Festival of Books and Authors (SPCS, Kochi).",
+        v1Desc: "Publisher's address introducing the novel at the International Festival of Books and Authors (SPCS, Kochi).",
         v2Title: "Central Libraryile Suhruthu — Launch & Praise",
         v2Desc: "Highlights featuring Benyamin's quote, the publisher's behind-the-scenes story, and the official stage launch.",
         v3Title: "Ashtadalathile Sauhrudhangal — Official Teaser",
@@ -363,27 +363,32 @@
         reviewsHeading: "Featured Endorsements",
         quote1: "\"Passing through these words, I was genuinely captivated in wonder. I assure you that once begun, you will not put it down until the very end.\"",
         author1: "Benyamin",
-        role1: "Acclaimed Author of Goat Days (Aadujeevitham)",
+        role1: "Acclaimed Author of Goat Days",
         quote2: "\"Sitting within Ashtadalam as an observant spectator, you will behold the sheer wonder of life.\"",
         author2: "Madhupal",
         role2: "Film Director, Actor & Author"
       }
     };
 
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const lang = btn.getAttribute('data-lang');
-        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
-        const dict = endDict[lang];
-        document.querySelectorAll('[data-end-i18n]').forEach(el => {
-          const key = el.getAttribute('data-end-i18n');
-          if (dict[key]) {
-            if (key === 'flashAlert') el.innerHTML = dict[key];
-            else el.textContent = dict[key];
-          }
-        });
+    function applyEndLang(lang) {
+      try { localStorage.setItem('souhrudam_lang', lang); } catch (e) {}
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      const dict = endDict[lang] || endDict.en;
+      document.querySelectorAll('[data-end-i18n]').forEach(el => {
+        const key = el.getAttribute('data-end-i18n');
+        if (dict[key]) {
+          if (key === 'flashAlert') el.innerHTML = dict[key];
+          else el.textContent = dict[key];
+        }
       });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyEndLang(btn.getAttribute('data-lang')));
     });
+
+    applyEndLang(localStorage.getItem('souhrudam_lang') || 'en');
   </script>
 </body>
 </html>
