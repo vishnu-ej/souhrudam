@@ -2,6 +2,16 @@
    BOOKS BY VIMAL — DESIGN SYSTEM STYLES
    Theme: Light / Document-First Utility
    ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+}
 
 /* --------------------------------------------------------------------------
    1. TAILWIND CSS v4 @theme DECLARATION
@@ -2057,13 +2067,15 @@ img, svg {
 .video-embed-wrap {
   position: relative;
   width: 100%;
-  padding-top: 56.25%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
   background-color: #0f141e;
 }
 
 .video-embed-wrap iframe {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   border: 0;
@@ -2106,7 +2118,27 @@ img, svg {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 28px;
-  align-items: start;
+  align-items: center;
+}
+
+.reviews-layout-grid .poster-frame {
+  padding: 14px;
+  background-color: #ffffff;
+  border: 1px solid var(--color-chalk);
+  border-radius: var(--radius-cards);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.reviews-layout-grid .poster-img {
+  width: 100%;
+  max-height: 440px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
 }
 
 .reviews-cards-col {
@@ -2212,11 +2244,13 @@ img, svg {
 /* Video Card Click-to-Play Cover (Single Active Player) */
 .video-play-cover {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   border: 0;
   padding: 0;
+  margin: 0;
   background: #0f141e;
   cursor: pointer;
   display: block;
@@ -2224,27 +2258,36 @@ img, svg {
 }
 
 .video-cover-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.52;
+  object-position: center;
+  opacity: 0.55;
+  display: block;
   transition: transform 0.3s ease, opacity 0.25s ease;
 }
 
 .video-play-cover:hover .video-cover-bg {
   transform: scale(1.04);
-  opacity: 0.65;
+  opacity: 0.7;
 }
 
 .video-play-overlay {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: radial-gradient(circle, rgba(15, 20, 30, 0.25) 0%, rgba(15, 20, 30, 0.62) 100%);
+  background: radial-gradient(circle, rgba(15, 20, 30, 0.2) 0%, rgba(15, 20, 30, 0.6) 100%);
 }
 
 .video-play-circle {
@@ -2296,7 +2339,8 @@ img, svg {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 6px;
+  margin-top: auto;
+  padding-top: 8px;
 }
 
 .video-fs-btn {
@@ -2452,8 +2496,11 @@ img, svg {
 
 .hto-qr-item img {
   width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
   border-radius: 6px;
   display: block;
+  background-color: #1c1c1e;
 }
 
 .hto-qr-item span {
@@ -2465,5 +2512,67 @@ img, svg {
 @media (max-width: 900px) {
   .hto-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Strong Mobile Horizontal Overflow Guard */
+.sticky-top-header,
+.flash-alert-bar,
+.navbar,
+.hero-section,
+.catalog-section,
+.amazon-section,
+.site-footer,
+.reviews-hero,
+.videos-section,
+.written-reviews-section {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@media (max-width: 640px) {
+  .nav-container {
+    gap: 8px;
+    padding: 0 10px !important;
+  }
+  .brand-mark {
+    font-size: 15px;
+    gap: 6px;
+    min-width: 0;
+  }
+  .brand-mark .sub-brand {
+    display: none !important;
+  }
+  .brand-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .nav-actions {
+    gap: 6px !important;
+    flex-shrink: 0;
+  }
+  .lang-toggle-wrap {
+    padding: 2px;
+  }
+  .lang-btn {
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+  }
+  .nav-page-btn {
+    display: none;
+  }
+  .hero-title.malayalam-font {
+    font-size: clamp(24px, 6.8vw, 32px) !important;
+    line-height: 1.28 !important;
+  }
+  .hero-subtext {
+    font-size: 14px;
+  }
+  .mobile-page-tabs {
+    justify-content: flex-start;
+    padding: 6px 10px;
   }
 }
