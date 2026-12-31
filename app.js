@@ -82,7 +82,7 @@ const i18n = {
     heroSubtext: "വിമൽ ബാബു പി. രചിച്ച രണ്ട് ശ്രദ്ധേയമായ കൃതികൾ — 'സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്' (കഥാസമാഹാരം), 'അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ' (നോവൽ).",
     btnViewBooks: "View Books",
     btnOrderCombo: "Order Both Books",
-    heroRating: "ബെന്യാമിൻ, മധുപാൽ എന്നിവരുടെ വിശിഷ്ട നിരൂപണം",
+    heroRating: "ബെന്യാമിന്റെ അവതാരികയും മധുപാലിന്റെ ആശംസയും",
     stat1Num: "2",
     stat1Label: "കഥാസമാഹാരവും നോവലും",
     stat2Label: "യഥാർത്ഥ കോപ്പികൾ",
@@ -145,7 +145,7 @@ const i18n = {
     heroSubtext: "Two acclaimed works by Vimal Babu P. — 'Central Libraryile Suhruth' (short story collection) & 'Ashtadalathile Sauhridhangal' (novel).",
     btnViewBooks: "View Books",
     btnOrderCombo: "Order Both Books",
-    heroRating: "Celebrated by prominent authors Benyamin & Madhupal",
+    heroRating: "Foreword (Avathaarika) by Benyamin & Endorsed by Madhupal",
     stat1Num: "2 Books",
     stat1Label: "Short Stories & Novel",
     stat2Label: "Direct from Author",
@@ -273,6 +273,8 @@ function setLanguage(lang) {
   if (heroTitle) heroTitle.innerHTML = t.heroTitle;
   const heroSubtext = document.getElementById("hero-subtext");
   if (heroSubtext) heroSubtext.textContent = t.heroSubtext;
+  const heroRating = document.getElementById("hero-rating");
+  if (heroRating) heroRating.textContent = t.heroRating;
   const btnHeroBooks = document.getElementById("btn-hero-books");
   if (btnHeroBooks) btnHeroBooks.innerHTML = `${t.btnViewBooks} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
   const btnHeroCombo = document.getElementById("btn-hero-combo");
