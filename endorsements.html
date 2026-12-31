@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
 
@@ -64,8 +64,11 @@
             <button class="lang-btn" data-lang="ml" title="മലയാളം">മലയാളം</button>
             <button class="lang-btn active" data-lang="en" title="English">English</button>
           </div>
-          <a href="index.html#collection" class="btn-primary nav-page-btn" style="color: #fff;">
-            Order Books
+          <a href="index.html#collection" class="cart-btn" aria-label="Go to Cart & Books" title="Order Books">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+            </svg>
           </a>
         </div>
       </div>
@@ -115,7 +118,7 @@
               കേരള അന്താരാഷ്ട്ര പുസ്തകോത്സവത്തിൽ (കൃതി 2020) പ്രസാധകൻ പുസ്തകത്തെക്കുറിച്ച് സംസാരിക്കുന്നു.
             </p>
             <div class="video-card-actions">
-              <button type="button" class="btn-primary video-fs-btn" onclick="openVideoModal('1LqflF-CbgKpGIm7oKuuyVEYC421zRr2t', 'Book Launch Speech — Krithi 2020')">
+              <button type="button" class="btn-primary video-fs-btn" onclick="openVideoModal('1LqflF-CbgKpGIm7oKuuyVEYC421zRr2t', 'Book Launch Speech — Krithi 2020', this.closest('.video-card').querySelector('.video-card-desc').textContent.trim(), 'landscape')">
                 &#x26F6; Full Screen
               </button>
               <a href="https://drive.google.com/file/d/1LqflF-CbgKpGIm7oKuuyVEYC421zRr2t/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="video-ext-link">
@@ -142,7 +145,7 @@
               ബെന്യാമിന്റെ വാക്കുകൾ, പ്രസാധകന്റെ അനുഭവം, കൃതി 2020 വേദിയിലെ പ്രകാശന മുഹൂർത്തങ്ങൾ.
             </p>
             <div class="video-card-actions">
-              <button type="button" class="btn-primary video-fs-btn" onclick="openVideoModal('1tGic2-ngi-kQ9D-pCqpGusYqyft7afcy', 'Central Libraryile Suhruthu — Launch & Praise')">
+              <button type="button" class="btn-primary video-fs-btn" onclick="openVideoModal('1tGic2-ngi-kQ9D-pCqpGusYqyft7afcy', 'Central Libraryile Suhruthu — Launch & Praise', this.closest('.video-card').querySelector('.video-card-desc').textContent.trim(), 'landscape')">
                 &#x26F6; Full Screen
               </button>
               <a href="https://drive.google.com/file/d/1tGic2-ngi-kQ9D-pCqpGusYqyft7afcy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="video-ext-link">
@@ -169,7 +172,7 @@
               വായനക്കാരുടെ അഭിപ്രായങ്ങളും മധുപാലിന്റെ ആശംസകളുമായി പുസ്തകത്തിന്റെ ഔദ്യോഗിക ടീസർ.
             </p>
             <div class="video-card-actions">
-              <button type="button" class="btn-primary video-fs-btn" onclick="openVideoModal('1KMzHlFIak3KiMP77xZkmwLGhNrbDC2Jk', 'Ashtadalathile Sauhrudhangal — Official Teaser')">
+              <button type="button" class="btn-primary video-fs-btn" onclick="openVideoModal('1KMzHlFIak3KiMP77xZkmwLGhNrbDC2Jk', 'Ashtadalathile Sauhrudhangal — Official Teaser', this.closest('.video-card').querySelector('.video-card-desc').textContent.trim(), 'portrait')">
                 &#x26F6; Full Screen
               </button>
               <a href="https://drive.google.com/file/d/1KMzHlFIak3KiMP77xZkmwLGhNrbDC2Jk/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="video-ext-link">
@@ -231,27 +234,75 @@
     </div>
   </section>
 
-  <!-- Centered Full Screen Video Popup Modal -->
+  <!-- Centered Full Screen Video Popup Modal (Clean, Unobstructed, Description Below) -->
   <div id="video-modal-backdrop" class="video-modal-backdrop" onclick="handleVideoBackdropClick(event)">
-    <div class="video-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
-      <div class="video-modal-header">
-        <span id="video-modal-title" class="video-modal-title">Video</span>
-        <button type="button" class="drawer-close-btn" onclick="closeVideoModal()" aria-label="Close video popup">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <div id="video-modal-dialog" class="video-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+      <div class="video-modal-topbar">
+        <span>Video Player</span>
+        <button type="button" class="video-modal-close-btn" onclick="closeVideoModal()" aria-label="Close video popup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="video-modal-frame-wrap">
         <iframe id="video-modal-iframe" src="about:blank" title="Fullscreen video player" allow="autoplay; fullscreen" allowfullscreen></iframe>
       </div>
+      <div class="video-modal-footer">
+        <h3 id="video-modal-title" class="video-modal-title">Video</h3>
+        <p id="video-modal-desc" class="video-modal-desc"></p>
+        <div class="video-modal-meta">
+          <a id="video-modal-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="video-ext-link">Open in Google Drive &rarr;</a>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Footer -->
+  <!-- Full Site Footer (Matches Home Page) -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-mark">
+            <img src="assets/images/logo.png" alt="Souhrudam" class="brand-logo-img" />
+            <span class="malayalam-font">സൗഹൃദം</span>
+            <span style="font-size: 14px; opacity: 0.6; font-weight: 500;">| Souhrudam</span>
+          </div>
+          <p class="footer-tagline malayalam-font">
+            വിമൽ ബാബു പി. യുടെ ഔദ്യോഗിക പുസ്തകശാല. എഴുത്തുകാരനിൽ നിന്നും നേരിട്ട് നിങ്ങളുടെ കരങ്ങളിലേക്ക്.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">പുസ്തകങ്ങൾ (Books)</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#collection" class="footer-link malayalam-font">സെൻട്രൽ ലൈബ്രറിയിലെ സുഹൃത്ത്</a></li>
+            <li><a href="index.html#collection" class="footer-link malayalam-font">അഷ്ടദളത്തിലെ സൗഹൃദങ്ങൾ</a></li>
+            <li><a href="index.html#collection" class="footer-link malayalam-font">രണ്ട് പുസ്തകങ്ങളുടെ കോംബോ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">പേയ്മെന്റ് &amp; സഹായം</h4>
+          <ul class="footer-links">
+            <li><a href="how-to-order.html" class="footer-link">Google Pay QR Checkout</a></li>
+            <li><a href="endorsements.html" class="footer-link">Videos &amp; Endorsements</a></li>
+            <li><a href="how-to-order.html" class="footer-link">Free Delivery on 2 Books</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">ഔദ്യോഗിക വാട്സാപ്പ്</h4>
+          <p style="font-size: 14px; color: var(--color-pencil); line-height: 1.6; margin-bottom: 12px;" class="malayalam-font">
+            ഓർഡർ വിവരങ്ങൾക്കോ സ്ക്രീൻഷോട്ട് അയക്കാനോ ബന്ധപ്പെടുക:
+          </p>
+          <div style="font-family: monospace; font-size: 14px; color: var(--color-signal-blue); font-weight: 700;">
+            WhatsApp: +91 701-285-0573
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
         <div>&copy; 2026 Souhrudam. All rights reserved.</div>
-        <div>WhatsApp: +91 701-285-0573 &bull; <a href="index.html" class="footer-link">Back to Home Store</a></div>
+        <div>Official Bookstore</div>
       </div>
     </div>
   </footer>
@@ -299,14 +350,20 @@
       activeVideoCard = card;
     }
 
-    function openVideoModal(fileId, title) {
+    function openVideoModal(fileId, title, desc, orientation) {
       stopAllInlineVideos();
       const backdrop = document.getElementById('video-modal-backdrop');
+      const dialog = document.getElementById('video-modal-dialog');
       const iframe = document.getElementById('video-modal-iframe');
       const titleEl = document.getElementById('video-modal-title');
-      if (!backdrop || !iframe) return;
+      const descEl = document.getElementById('video-modal-desc');
+      const driveLink = document.getElementById('video-modal-drive-link');
+      if (!backdrop || !iframe || !dialog) return;
 
+      dialog.classList.toggle('is-portrait', orientation === 'portrait');
       titleEl.textContent = title || 'Video';
+      if (descEl) descEl.textContent = desc || '';
+      if (driveLink) driveLink.href = 'https://drive.google.com/file/d/' + fileId + '/view?usp=drivesdk';
       iframe.src = 'https://drive.google.com/file/d/' + fileId + '/preview';
       backdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
