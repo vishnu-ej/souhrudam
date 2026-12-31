@@ -2097,9 +2097,24 @@ img, svg {
 .video-embed-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background-color: #0f141e;
+  transition: aspect-ratio 0.25s ease;
+}
+
+.video-embed-wrap.is-playing-square {
+  aspect-ratio: 1 / 1;
+}
+
+.video-embed-wrap.is-playing-landscape {
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+}
+
+.video-embed-wrap.is-playing-portrait {
+  aspect-ratio: 9 / 16;
+  max-height: 520px;
 }
 
 .video-embed-wrap iframe {
@@ -2418,7 +2433,11 @@ img, svg {
 }
 
 .video-modal-dialog.is-portrait {
-  max-width: 440px;
+  max-width: 420px;
+}
+
+.video-modal-dialog.is-square {
+  max-width: 560px;
 }
 
 .video-modal-backdrop.open .video-modal-dialog {
@@ -2461,15 +2480,20 @@ img, svg {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 62dvh;
+  max-height: 66dvh;
   background-color: #000000;
   overflow: hidden;
   flex-shrink: 0;
 }
 
+.video-modal-dialog.is-square .video-modal-frame-wrap {
+  aspect-ratio: 1 / 1;
+  max-height: 64dvh;
+}
+
 .video-modal-dialog.is-portrait .video-modal-frame-wrap {
   aspect-ratio: 9 / 16;
-  max-height: 66dvh;
+  max-height: 68dvh;
 }
 
 .video-modal-frame-wrap iframe {
