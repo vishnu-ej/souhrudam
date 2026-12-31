@@ -511,8 +511,18 @@ img, svg {
 .stars-badge {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 5px;
   color: #0e7040;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.stars-badge svg {
+  flex-shrink: 0;
+}
+
+.stars-badge strong {
+  white-space: nowrap;
 }
 
 .hero-visual {
@@ -1438,8 +1448,19 @@ img, svg {
     font-size: 12px;
   }
   .cart-btn {
-    width: 38px;
-    height: 38px;
+    width: auto;
+    height: 36px;
+    padding: 0 10px;
+    gap: 6px;
+    flex-shrink: 0;
+    justify-content: center;
+    text-decoration: none;
+  }
+  .cart-btn svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    display: block;
   }
 
   .hero-section {
@@ -1635,8 +1656,17 @@ img, svg {
     font-size: 11px;
   }
   .cart-btn {
-    width: 36px;
-    height: 36px;
+    width: auto;
+    height: 34px;
+    padding: 0 9px;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .cart-badge {
+    min-width: 18px;
+    height: 18px;
+    font-size: 11px;
+    padding: 0 5px;
   }
   .nav-container {
     padding: 0 10px;
@@ -2350,20 +2380,21 @@ img, svg {
   gap: 6px;
 }
 
-/* Centered Full Screen Video Popup Modal */
+/* Centered Full Screen Video Popup Modal — Modern, Clean, Unobstructed */
 .video-modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 20, 30, 0.78);
-  backdrop-filter: blur(6px);
+  background-color: rgba(10, 14, 22, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   z-index: 120;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.22s ease, visibility 0.22s ease;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
 }
 
 .video-modal-backdrop.open {
@@ -2373,47 +2404,140 @@ img, svg {
 
 .video-modal-dialog {
   background-color: #ffffff;
-  border-radius: 16px;
+  border-radius: 18px;
   width: 100%;
-  max-width: 880px;
+  max-width: 920px;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
-  transform: scale(0.95);
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transform: translateY(10px) scale(0.96);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.video-modal-dialog.is-portrait {
+  max-width: 440px;
 }
 
 .video-modal-backdrop.open .video-modal-dialog {
-  transform: scale(1);
+  transform: translateY(0) scale(1);
 }
 
-.video-modal-header {
+.video-modal-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 18px;
-  border-bottom: 1px solid var(--color-chalk);
-  gap: 12px;
+  padding: 10px 14px;
+  background-color: #0b0f17;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.video-modal-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--color-carbon);
+.video-modal-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.video-modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: scale(1.05);
 }
 
 .video-modal-frame-wrap {
   position: relative;
   width: 100%;
-  padding-top: 56.25%;
-  background-color: #0f141e;
+  aspect-ratio: 16 / 9;
+  max-height: 62dvh;
+  background-color: #000000;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.video-modal-dialog.is-portrait .video-modal-frame-wrap {
+  aspect-ratio: 9 / 16;
+  max-height: 66dvh;
 }
 
 .video-modal-frame-wrap iframe {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   border: 0;
+  display: block;
+}
+
+.video-modal-footer {
+  padding: 16px 20px 18px 20px;
+  background-color: #ffffff;
+  border-top: 1px solid var(--color-chalk);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.video-modal-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-carbon);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.video-modal-desc {
+  font-size: 13.5px;
+  color: var(--color-pencil);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.video-modal-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .video-modal-backdrop {
+    padding: 12px;
+  }
+  .video-modal-dialog {
+    border-radius: 16px;
+    max-height: 92dvh;
+  }
+  .video-modal-frame-wrap {
+    aspect-ratio: 16 / 9;
+    max-height: 48dvh;
+  }
+  .video-modal-dialog.is-portrait .video-modal-frame-wrap {
+    aspect-ratio: 9 / 14;
+    max-height: 58dvh;
+  }
+  .video-modal-footer {
+    padding: 14px 16px;
+  }
+  .video-modal-title {
+    font-size: 15.5px;
+  }
+  .video-modal-desc {
+    font-size: 13px;
+  }
 }
 
 /* How to Order Page Layout */
