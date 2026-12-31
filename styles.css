@@ -2097,24 +2097,9 @@ img, svg {
 .video-embed-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 230px;
   overflow: hidden;
   background-color: #0f141e;
-  transition: aspect-ratio 0.25s ease;
-}
-
-.video-embed-wrap.is-playing-square {
-  aspect-ratio: 1 / 1;
-}
-
-.video-embed-wrap.is-playing-landscape {
-  aspect-ratio: 16 / 9;
-  min-height: 220px;
-}
-
-.video-embed-wrap.is-playing-portrait {
-  aspect-ratio: 9 / 16;
-  max-height: 520px;
 }
 
 .video-embed-wrap iframe {
@@ -2421,8 +2406,8 @@ img, svg {
   background-color: #ffffff;
   border-radius: 18px;
   width: 100%;
-  max-width: 920px;
-  max-height: 92dvh;
+  max-width: 720px;
+  max-height: 88dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -2430,14 +2415,6 @@ img, svg {
   border: 1px solid rgba(255, 255, 255, 0.14);
   transform: translateY(10px) scale(0.96);
   transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.video-modal-dialog.is-portrait {
-  max-width: 420px;
-}
-
-.video-modal-dialog.is-square {
-  max-width: 560px;
 }
 
 .video-modal-backdrop.open .video-modal-dialog {
@@ -2479,21 +2456,11 @@ img, svg {
 .video-modal-frame-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 66dvh;
+  height: 405px;
+  max-height: 58dvh;
   background-color: #000000;
   overflow: hidden;
   flex-shrink: 0;
-}
-
-.video-modal-dialog.is-square .video-modal-frame-wrap {
-  aspect-ratio: 1 / 1;
-  max-height: 64dvh;
-}
-
-.video-modal-dialog.is-portrait .video-modal-frame-wrap {
-  aspect-ratio: 9 / 16;
-  max-height: 68dvh;
 }
 
 .video-modal-frame-wrap iframe {
@@ -2538,20 +2505,19 @@ img, svg {
 }
 
 @media (max-width: 640px) {
+  .video-embed-wrap {
+    height: 210px;
+  }
   .video-modal-backdrop {
     padding: 12px;
   }
   .video-modal-dialog {
     border-radius: 16px;
-    max-height: 92dvh;
+    max-height: 88dvh;
   }
   .video-modal-frame-wrap {
-    aspect-ratio: 16 / 9;
-    max-height: 48dvh;
-  }
-  .video-modal-dialog.is-portrait .video-modal-frame-wrap {
-    aspect-ratio: 9 / 14;
-    max-height: 58dvh;
+    height: 240px;
+    max-height: 46dvh;
   }
   .video-modal-footer {
     padding: 14px 16px;
