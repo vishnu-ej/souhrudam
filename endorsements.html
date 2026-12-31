@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
 
@@ -101,8 +101,8 @@
       <div class="section-label" style="margin-bottom: 16px;">FEATURED VIDEOS</div>
 
       <div class="videos-grid">
-        <!-- Video 1 -->
-        <article class="video-card" data-video-id="1LqflF-CbgKpGIm7oKuuyVEYC421zRr2t" data-video-title="Book Launch Speech — Krithi 2020">
+        <!-- Video 1 (1:1 square: 720x720) -->
+        <article class="video-card" data-video-id="1LqflF-CbgKpGIm7oKuuyVEYC421zRr2t" data-video-title="Book Launch Speech — Krithi 2020" data-video-aspect="square">
           <div class="video-embed-wrap video-player-slot">
             <button type="button" class="video-play-cover" onclick="playInlineVideo(this)" aria-label="Play Book Launch Speech">
               <img src="assets/images/both-books.jpg" alt="Book Launch Speech" class="video-cover-bg" />
@@ -118,7 +118,7 @@
               കേരള അന്താരാഷ്ട്ര പുസ്തകോത്സവത്തിൽ (കൃതി 2020) പ്രസാധകൻ പുസ്തകത്തെക്കുറിച്ച് സംസാരിക്കുന്നു.
             </p>
             <div class="video-card-actions">
-              <button type="button" class="btn-primary video-fs-btn" onclick="openVideoModal('1LqflF-CbgKpGIm7oKuuyVEYC421zRr2t', 'Book Launch Speech — Krithi 2020', this.closest('.video-card').querySelector('.video-card-desc').textContent.trim(), 'landscape')">
+              <button type="button" class="btn-primary video-fs-btn" onclick="openVideoModal('1LqflF-CbgKpGIm7oKuuyVEYC421zRr2t', 'Book Launch Speech — Krithi 2020', this.closest('.video-card').querySelector('.video-card-desc').textContent.trim(), 'square')">
                 &#x26F6; Full Screen
               </button>
               <a href="https://drive.google.com/file/d/1LqflF-CbgKpGIm7oKuuyVEYC421zRr2t/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="video-ext-link">
@@ -128,8 +128,8 @@
           </div>
         </article>
 
-        <!-- Video 2 -->
-        <article class="video-card" data-video-id="1tGic2-ngi-kQ9D-pCqpGusYqyft7afcy" data-video-title="Central Libraryile Suhruthu — Launch & Praise">
+        <!-- Video 2 (16:9 landscape: 1280x720) -->
+        <article class="video-card" data-video-id="1tGic2-ngi-kQ9D-pCqpGusYqyft7afcy" data-video-title="Central Libraryile Suhruthu — Launch & Praise" data-video-aspect="landscape">
           <div class="video-embed-wrap video-player-slot">
             <button type="button" class="video-play-cover" onclick="playInlineVideo(this)" aria-label="Play Launch Highlights">
               <img src="assets/images/central-library.jpg" alt="Central Libraryile Suhruthu Launch" class="video-cover-bg" />
@@ -155,8 +155,8 @@
           </div>
         </article>
 
-        <!-- Video 3 -->
-        <article class="video-card" data-video-id="1KMzHlFIak3KiMP77xZkmwLGhNrbDC2Jk" data-video-title="Ashtadalathile Sauhrudhangal — Official Teaser">
+        <!-- Video 3 (9:16 portrait: 720x1280) -->
+        <article class="video-card" data-video-id="1KMzHlFIak3KiMP77xZkmwLGhNrbDC2Jk" data-video-title="Ashtadalathile Sauhrudhangal — Official Teaser" data-video-aspect="portrait">
           <div class="video-embed-wrap video-player-slot">
             <button type="button" class="video-play-cover" onclick="playInlineVideo(this)" aria-label="Play Ashtadalathile Sauhrudhangal Teaser">
               <img src="assets/images/ashtadalam.jpg" alt="Ashtadalathile Sauhrudhangal Teaser" class="video-cover-bg" />
@@ -317,6 +317,7 @@
       const coverHtml = card.dataset.coverHtml;
       if (slot && coverHtml) {
         slot.innerHTML = coverHtml;
+        slot.classList.remove('is-playing-square', 'is-playing-landscape', 'is-playing-portrait');
       }
       card.classList.remove('is-playing');
     }
@@ -344,7 +345,10 @@
 
       const fileId = card.dataset.videoId;
       const title = card.dataset.videoTitle || 'Video';
+      const aspect = card.dataset.videoAspect || 'landscape';
       const slot = card.querySelector('.video-player-slot');
+      slot.classList.remove('is-playing-square', 'is-playing-landscape', 'is-playing-portrait');
+      slot.classList.add('is-playing-' + aspect);
       slot.innerHTML = '<iframe src="https://drive.google.com/file/d/' + fileId + '/preview" title="' + title.replace(/"/g, '') + '" allow="autoplay; fullscreen" allowfullscreen></iframe>';
       card.classList.add('is-playing');
       activeVideoCard = card;
@@ -361,6 +365,7 @@
       if (!backdrop || !iframe || !dialog) return;
 
       dialog.classList.toggle('is-portrait', orientation === 'portrait');
+      dialog.classList.toggle('is-square', orientation === 'square');
       titleEl.textContent = title || 'Video';
       if (descEl) descEl.textContent = desc || '';
       if (driveLink) driveLink.href = 'https://drive.google.com/file/d/' + fileId + '/view?usp=drivesdk';
